@@ -22,7 +22,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PLUGIN_ROOT = path.resolve(__dirname, "..");
 const VIEWER_HTML_PATH = path.join(PLUGIN_ROOT, "dist", "viewer.html");
-const APP_URI = "ui://doc-preview/viewer.html";
+const APP_URI = "ui://office-preview/viewer.html";
 
 const SPREADSHEET_EXTS = new Set([".xlsx", ".xlsm", ".xls", ".csv", ".tsv"]);
 const PDF_CONVERTIBLE_EXTS = new Set([".pdf", ".docx", ".doc", ".pptx", ".ppt"]);
@@ -44,7 +44,7 @@ const THEME_COLORS = [
 function parseDataDir() {
   const arg = process.argv.find((a) => a.startsWith("--data-dir="));
   if (arg) return arg.slice("--data-dir=".length);
-  return path.join(os.homedir(), ".gemini", "antigravity", "plugin_data", "doc-preview");
+  return path.join(os.homedir(), ".gemini", "antigravity", "plugin_data", "office-preview");
 }
 
 const DATA_DIR = parseDataDir();
@@ -134,9 +134,9 @@ function findSoffice() {
 async function convertWithWindowsOffice(resolved, outPdf, ext) {
   const psScript = `
 $ErrorActionPreference = "Stop"
-$src = $env:DOC_PREVIEW_SRC
-$dst = $env:DOC_PREVIEW_DST
-$ext = $env:DOC_PREVIEW_EXT
+$src = $env:OFFICE_PREVIEW_SRC
+$dst = $env:OFFICE_PREVIEW_DST
+$ext = $env:OFFICE_PREVIEW_EXT
 
 if ($ext -eq ".doc" -or $ext -eq ".docx") {
   $app = $null; $doc = $null
@@ -174,9 +174,9 @@ if ($ext -eq ".doc" -or $ext -eq ".docx") {
       maxBuffer: 10 * 1024 * 1024,
       env: {
         ...process.env,
-        DOC_PREVIEW_SRC: resolved,
-        DOC_PREVIEW_DST: outPdf,
-        DOC_PREVIEW_EXT: ext,
+        OFFICE_PREVIEW_SRC: resolved,
+        OFFICE_PREVIEW_DST: outPdf,
+        OFFICE_PREVIEW_EXT: ext,
       },
     }
   );
@@ -647,8 +647,8 @@ async function ensurePdf(sourcePath) {
     };
   }
 
-  const tmpOut = await fsp.mkdtemp(path.join(os.tmpdir(), "doc-preview-out-"));
-  const tmpProfile = await fsp.mkdtemp(path.join(os.tmpdir(), "doc-preview-lo-"));
+  const tmpOut = await fsp.mkdtemp(path.join(os.tmpdir(), "office-preview-out-"));
+  const tmpProfile = await fsp.mkdtemp(path.join(os.tmpdir(), "office-preview-lo-"));
   const soffice = findSoffice();
   try {
     const outPdf = path.join(tmpOut, `${baseNoExt}.pdf`);
@@ -820,7 +820,7 @@ async function scanWorkspaceDocs(baseDir, query = "", maxResults = 100) {
 }
 
 const server = new McpServer({
-  name: "doc-preview",
+  name: "office-preview",
   version: "2.0.0",
 });
 
@@ -829,7 +829,7 @@ registerAppTool(
   server,
   "preview_document",
   {
-    title: "Document Preview",
+    title: "Office Preview",
     description:
       "Preview local spreadsheets (.xlsx, .xlsm, .xls, .csv) as an interactive ChatGPT-style grid with sheet tabs, original colors, and formula bar, or preview .pdf/.docx/.pptx in the Antigravity side pane at zero multimodal token cost.",
     inputSchema: z.object({
@@ -847,7 +847,7 @@ registerAppTool(
       ui: { resourceUri: APP_URI },
       "com.google.antigravity/ui": {
         entrypoints: [
-          { type: "aux_pane", title: "Document Preview", hideFloatingComposer: true },
+          { type: "aux_pane", title: "Office Preview", hideFloatingComposer: true },
         ],
       },
     },
@@ -863,14 +863,14 @@ registerAppTool(
             content: [
               {
                 type: "text",
-                text: `Opened recent document in the Document Preview side pane: ${refreshed.doc.fileName}`,
+                text: `Opened recent document in the Office Preview side pane: ${refreshed.doc.fileName}`,
               },
             ],
             structuredContent: { ok: true, ...refreshed },
           };
         }
         return {
-          content: [{ type: "text", text: "Document Preview pane is ready. No recent documents yet." }],
+          content: [{ type: "text", text: "Office Preview pane is ready. No recent documents yet." }],
           structuredContent: { ok: true, doc: null, recent: [], conversationId: conversationId || "default" },
         };
       }
@@ -882,7 +882,7 @@ registerAppTool(
           content: [
             {
               type: "text",
-              text: `Opened ${payload.doc.fileName} in the Document Preview side pane (native spreadsheet grid, ${sheetsInfo}, ${formatBytes(payload.doc.sourceSize)}).`,
+              text: `Opened ${payload.doc.fileName} in the Office Preview side pane (native spreadsheet grid, ${sheetsInfo}, ${formatBytes(payload.doc.sourceSize)}).`,
             },
           ],
           structuredContent: { ok: true, ...payload },
@@ -901,7 +901,7 @@ registerAppTool(
         content: [
           {
             type: "text",
-            text: `Opened ${payload.doc.fileName} in the Document Preview side pane (${modeHint}, ${formatBytes(payload.doc.pdfSize)}).`,
+            text: `Opened ${payload.doc.fileName} in the Office Preview side pane (${modeHint}, ${formatBytes(payload.doc.pdfSize)}).`,
           },
         ],
         structuredContent: { ok: true, ...payload },
@@ -1175,7 +1175,7 @@ registerAppTool(
 // 8. Register the self-contained MCP App HTML resource
 registerAppResource(
   server,
-  "Document Previewer",
+  "Office Previewer",
   APP_URI,
   {
     description: "ChatGPT-style spreadsheet grid and PDF/Office document previewer",

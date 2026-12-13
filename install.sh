@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="${DOC_PREVIEW_REPO_URL:-https://github.com/viwo50/agy-office-preview.git}"
-TARGET_DIR="${HOME}/.gemini/config/plugins/doc-preview"
+REPO_URL="${OFFICE_PREVIEW_REPO_URL:-https://github.com/viwo50/agy-office-preview.git}"
+TARGET_DIR="${HOME}/.gemini/config/plugins/office-preview"
 TMP_CLONE=""
 
 cleanup() {
@@ -12,7 +12,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "=== Installing Antigravity plugin: doc-preview ==="
+echo "=== Installing Antigravity plugin: office-preview ==="
 
 # 1. Check Node.js and npm
 if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
@@ -27,8 +27,8 @@ echo "Found Node.js: $(node -v) ($(command -v node))"
 SRC_DIR=""
 if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-  if [ -d "${SCRIPT_DIR}/doc-preview" ]; then
-    SRC_DIR="${SCRIPT_DIR}/doc-preview"
+  if [ -d "${SCRIPT_DIR}/office-preview" ]; then
+    SRC_DIR="${SCRIPT_DIR}/office-preview"
   fi
 fi
 
@@ -38,9 +38,9 @@ if [ -z "${SRC_DIR}" ]; then
     exit 1
   fi
   echo "Cloning latest release from GitHub..."
-  TMP_CLONE="$(mktemp -d "${TMPDIR:-/tmp}/antigravity-doc-preview.XXXXXX")"
+  TMP_CLONE="$(mktemp -d "${TMPDIR:-/tmp}/agy-office-preview.XXXXXX")"
   git clone --depth 1 "${REPO_URL}" "${TMP_CLONE}"
-  SRC_DIR="${TMP_CLONE}/doc-preview"
+  SRC_DIR="${TMP_CLONE}/office-preview"
 fi
 
 # 3. Copy plugin files
@@ -86,5 +86,5 @@ else
   echo "    or download it from https://www.libreoffice.org/download/"
 fi
 echo ""
-echo "Next step: Open Antigravity -> Customizations -> Installed to verify 'doc-preview' is active."
+echo "Next step: Open Antigravity -> Customizations -> Installed to verify 'office-preview' is active."
 echo "(Plugins load automatically; restart Antigravity if it does not appear immediately.)"

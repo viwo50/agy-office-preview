@@ -4,7 +4,7 @@
 [![Platform: Windows | macOS](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-lightgrey.svg)](#prerequisites)
 [![Protocol: MCP Apps](https://img.shields.io/badge/Protocol-MCP%20Apps-green.svg)](https://github.com/modelcontextprotocol/ext-apps)
 
-A [Google Antigravity](https://antigravity.google) **MCP App** plugin (`doc-preview`) that renders local **PDF, Word, PowerPoint, and Excel** documents natively in the Antigravity side pane — with zoom controls, per-conversation document history, one-click PDF export, native app launch, and file manager reveal, all with **zero multimodal image token overhead**.
+A [Google Antigravity](https://antigravity.google) **MCP App** plugin (`office-preview`) that renders local **PDF, Word, PowerPoint, and Excel** documents natively in the Antigravity side pane — with zoom controls, per-conversation document history, one-click PDF export, native app launch, and file manager reveal, all with **zero multimodal image token overhead**.
 
 ---
 
@@ -54,15 +54,15 @@ cd agy-office-preview
 chmod +x install.sh && ./install.sh
 ```
 
-Once installed, open **Antigravity → Customizations → Installed** and verify that **Document Preview (`doc-preview`)** is listed and enabled. Plugins are discovered automatically; if it does not appear immediately, restart Antigravity once.
+Once installed, open **Antigravity → Customizations → Installed** and verify that **Office Preview (`office-preview`)** is listed and enabled. Plugins are discovered automatically; if it does not appear immediately, restart Antigravity once.
 
 ---
 
 ## Usage
 
-- **Automatic**: Ask Antigravity to create or edit a `.pdf`, `.docx`, `.pptx`, or `.xlsx` file. Once generated, Antigravity invokes `preview_document` and displays the rendered document in the right-hand **Document Preview** pane.
-- **Manual**: Click the **`+`** button in the Antigravity side pane and select **Document Preview** to reopen and switch between recent documents.
-- **Disable or Uninstall**: Manage the plugin anytime under **Customizations → Installed → Document Preview**.
+- **Automatic**: Ask Antigravity to create or edit a `.pdf`, `.docx`, `.pptx`, or `.xlsx` file. Once generated, Antigravity invokes `preview_document` and displays the rendered document in the right-hand **Office Preview** pane.
+- **Manual**: Click the **`+`** button in the Antigravity side pane and select **Office Preview** to reopen and switch between recent documents.
+- **Disable or Uninstall**: Manage the plugin anytime under **Customizations → Installed → Office Preview**.
 
 ---
 
@@ -88,7 +88,7 @@ agy-office-preview/
 ├── install.sh                    # macOS/Linux Bash installer
 ├── LICENSE                       # MIT License
 ├── README.md
-└── doc-preview/                  # Plugin bundle installed to ~/.gemini/config/plugins/doc-preview
+└── office-preview/               # Plugin bundle installed to ~/.gemini/config/plugins/office-preview
     ├── plugin.json               # Plugin manifest
     ├── mcp_config.json           # MCP server configuration (runs `node` cross-platform)
     ├── package.json
@@ -109,18 +109,18 @@ agy-office-preview/
 
 ## Development
 
-To modify the viewer UI (`doc-preview/src/viewer.js`) and rebuild the single-file bundle:
+To modify the viewer UI (`office-preview/src/viewer.js`) and rebuild the single-file bundle:
 
 ```bash
-cd doc-preview
+cd office-preview
 npm install
 npm run build
 ```
 
-Then run `.\install.ps1` (Windows) or `./install.sh` (macOS/Linux) from the repository root (or copy `doc-preview/` into `~/.gemini/config/plugins/doc-preview/`) and reload the MCP server in Antigravity.
+Then run `.\install.ps1` (Windows) or `./install.sh` (macOS/Linux) from the repository root (or copy `office-preview/` into `~/.gemini/config/plugins/office-preview/`) and reload the MCP server in Antigravity.
 
 ---
 
-## License & Attribution
+## License
 
-[MIT](./LICENSE) © 2026 [viwo50](https://github.com/viwo50) (forked and extended for Windows & native spreadsheet grid preview from [Leizi-Raylan/antigravity-doc-preview](https://github.com/Leizi-Raylan/antigravity-doc-preview), © 2026 Leizi-Raylan).
+[MIT](./LICENSE) © 2026 [viwo50](https://github.com/viwo50)

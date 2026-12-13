@@ -1,12 +1,12 @@
 $ErrorActionPreference = "Stop"
 
-$RepoUrl = if ($env:DOC_PREVIEW_REPO_URL) { $env:DOC_PREVIEW_REPO_URL } else { "https://github.com/viwo50/agy-office-preview.git" }
+$RepoUrl = if ($env:OFFICE_PREVIEW_REPO_URL) { $env:OFFICE_PREVIEW_REPO_URL } else { "https://github.com/viwo50/agy-office-preview.git" }
 $PluginsRoot = Join-Path $HOME ".gemini\config\plugins"
-$TargetDir = Join-Path $PluginsRoot "doc-preview"
+$TargetDir = Join-Path $PluginsRoot "office-preview"
 $TmpClone = $null
 
 try {
-    Write-Host "=== Installing Antigravity plugin: doc-preview (Windows) ==="
+    Write-Host "=== Installing Antigravity plugin: office-preview (Windows) ==="
 
     # 1. Check Node.js and npm
     $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
@@ -20,7 +20,7 @@ try {
     # 2. Locate plugin source
     $SrcDir = $null
     if ($PSScriptRoot) {
-        $localCandidate = Join-Path $PSScriptRoot "doc-preview"
+        $localCandidate = Join-Path $PSScriptRoot "office-preview"
         if (Test-Path $localCandidate) {
             $SrcDir = $localCandidate
         }
@@ -31,13 +31,13 @@ try {
         if (-not $gitCmd) {
             Write-Error "git is required for remote installation. Install git or run install.ps1 from a cloned repository."
         }
-        $TmpClone = Join-Path ([System.IO.Path]::GetTempPath()) ("antigravity-doc-preview-" + [System.Guid]::NewGuid().ToString("N").Substring(0, 8))
+        $TmpClone = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-office-preview-" + [System.Guid]::NewGuid().ToString("N").Substring(0, 8))
         Write-Host "Cloning repository into $TmpClone..."
         & $gitCmd.Source clone --depth 1 $RepoUrl $TmpClone
         if ($LASTEXITCODE -ne 0) {
             Write-Error "git clone failed with exit code $LASTEXITCODE"
         }
-        $SrcDir = Join-Path $TmpClone "doc-preview"
+        $SrcDir = Join-Path $TmpClone "office-preview"
     }
 
     # 3. Sync plugin files (preserve existing node_modules if present)
@@ -98,7 +98,7 @@ try {
         Write-Host "      winget install TheDocumentFoundation.LibreOffice"
     }
     Write-Host ""
-    Write-Host "Next step: Open Antigravity -> Customizations -> Installed to verify 'doc-preview' is active."
+    Write-Host "Next step: Open Antigravity -> Customizations -> Installed to verify 'office-preview' is active."
 } finally {
     if ($TmpClone -and (Test-Path $TmpClone)) {
         Remove-Item -Recurse -Force $TmpClone -ErrorAction SilentlyContinue

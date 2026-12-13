@@ -1,6 +1,6 @@
 {
-  "name": "doc-preview",
-  "displayName": "Document Preview",
+  "name": "office-preview",
+  "displayName": "Office Preview",
   "version": "2.0.0",
   "description": "ChatGPT-style native interactive Excel/CSV grid and PDF/Word/PowerPoint previewer in the Antigravity side pane — with sheet tabs, formula bar, Ask for changes, zoom, and folder reveal at zero multimodal token cost.",
   "author": {

@@ -8,7 +8,7 @@ import * as pdfjsWorker from "pdfjs-dist/build/pdf.worker.min.mjs";
 
 globalThis.pdfjsWorker = pdfjsWorker;
 
-const app = new App({ name: "doc-preview", version: "2.0.0" }, {});
+const app = new App({ name: "office-preview", version: "2.0.0" }, {});
 
 const el = {
   btnFileSwitch: document.getElementById("btnFileSwitch"),
@@ -211,7 +211,7 @@ function updateToolbar() {
   } else {
     el.fileIcon.className = "file-icon";
     el.fileIcon.textContent = "X";
-    el.fileTitle.textContent = "Document Preview";
+    el.fileTitle.textContent = "Office Preview";
   }
 
   const caps = app.getHostCapabilities?.() || {};
@@ -592,7 +592,7 @@ async function loadDocumentPayload(payload) {
   updateToolbar();
 
   if (!state.doc) {
-    setStatus("Document Preview is ready", "Click the filename dropdown above to open a local file.");
+    setStatus("Office Preview is ready", "Click the filename dropdown above to open a local file.");
     return;
   }
 

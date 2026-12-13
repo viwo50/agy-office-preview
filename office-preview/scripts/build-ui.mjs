@@ -26,7 +26,7 @@ const html = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Document Preview</title>
+  <title>Office Preview</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -579,7 +579,7 @@ const html = `<!DOCTYPE html>
       <div class="group" style="min-width: 0; flex: 1 1 auto;">
         <button id="btnFileSwitch" class="btn file-trigger" type="button" title="Switch or browse document">
           <span id="fileIcon" class="file-icon">X</span>
-          <span id="fileTitle" class="file-trigger-name">Document Preview</span>
+          <span id="fileTitle" class="file-trigger-name">Office Preview</span>
           <span style="font-size: 10px; opacity: 0.65;">▾</span>
         </button>
         <button id="btnAskChanges" class="btn btn-outline" type="button" style="display: none;" title="Ask AI to modify selected cells or document">
@@ -643,7 +643,7 @@ const html = `<!DOCTYPE html>
     <!-- Main Viewport -->
     <div id="viewport" class="viewport">
       <div id="statusBox" class="status-box">
-        <div class="status-title">Document Preview is ready</div>
+        <div class="status-title">Office Preview is ready</div>
         <div class="status-sub">Click the filename dropdown above to open a local file, or ask Antigravity to preview any .xlsx, .xls, .csv, .pdf, .docx, or .pptx.</div>
       </div>
       <div id="gridWrap" class="grid-wrap"></div>
