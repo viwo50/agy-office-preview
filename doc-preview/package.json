@@ -1,0 +1,34 @@
+{
+  "name": "doc-preview",
+  "version": "2.0.0",
+  "description": "Antigravity MCP App plugin for ChatGPT-style interactive Excel/CSV grid preview and PDF/Word/PowerPoint preview in the side pane with zero multimodal token cost.",
+  "main": "src/server.mjs",
+  "scripts": {
+    "build": "node scripts/build-ui.mjs",
+    "start": "node src/server.mjs"
+  },
+  "keywords": [
+    "antigravity",
+    "mcp",
+    "mcp-app",
+    "pdf",
+    "document-preview",
+    "plugin"
+  ],
+  "author": "viwo50",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/viwo50/antigravity-doc-preview.git"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "esbuild": "^0.28.2",
+    "exceljs": "^4.4.0",
+    "pdfjs-dist": "^6.5.438",
+    "xlsx": "^0.18.5",
+    "zod": "^4.6.7"
+  }
+}

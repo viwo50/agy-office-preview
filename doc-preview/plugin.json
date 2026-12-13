@@ -1,0 +1,12 @@
+{
+  "name": "doc-preview",
+  "displayName": "Document Preview",
+  "version": "2.0.0",
+  "description": "ChatGPT-style native interactive Excel/CSV grid and PDF/Word/PowerPoint previewer in the Antigravity side pane — with sheet tabs, formula bar, Ask for changes, zoom, and folder reveal at zero multimodal token cost.",
+  "author": {
+    "name": "viwo50",
+    "url": "https://github.com/viwo50"
+  },
+  "homepage": "https://github.com/viwo50/antigravity-doc-preview",
+  "repository": "https://github.com/viwo50/antigravity-doc-preview"
+}

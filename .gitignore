@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+doc-preview/node_modules/
+*.log
+npm-debug.log*
+.env
+.env.*
