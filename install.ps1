@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 
-$RepoUrl = if ($env:DOC_PREVIEW_REPO_URL) { $env:DOC_PREVIEW_REPO_URL } else { "https://github.com/viwo50/antigravity-doc-preview.git" }
+$RepoUrl = if ($env:DOC_PREVIEW_REPO_URL) { $env:DOC_PREVIEW_REPO_URL } else { "https://github.com/viwo50/agy-office-preview.git" }
 $PluginsRoot = Join-Path $HOME ".gemini\config\plugins"
 $TargetDir = Join-Path $PluginsRoot "doc-preview"
 $TmpClone = $null

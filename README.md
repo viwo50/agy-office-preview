@@ -1,4 +1,4 @@
-# antigravity-doc-preview
+# agy-office-preview
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Platform: Windows | macOS](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-lightgrey.svg)](#prerequisites)
@@ -41,16 +41,16 @@ Supports **Windows** and **macOS**.
 Clone the repository and run the Windows installer:
 
 ```powershell
-git clone https://github.com/viwo50/antigravity-doc-preview.git
-cd antigravity-doc-preview
+git clone https://github.com/viwo50/agy-office-preview.git
+cd agy-office-preview
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/viwo50/antigravity-doc-preview.git
-cd antigravity-doc-preview
+git clone https://github.com/viwo50/agy-office-preview.git
+cd agy-office-preview
 chmod +x install.sh && ./install.sh
 ```
 
@@ -83,7 +83,7 @@ Antigravity Side Pane ◀──(get_pdf_chunk)── Self-Contained HTML Viewer 
 ## Project Structure
 
 ```text
-antigravity-doc-preview/
+agy-office-preview/
 ├── install.ps1                   # Windows PowerShell installer
 ├── install.sh                    # macOS/Linux Bash installer
 ├── LICENSE                       # MIT License

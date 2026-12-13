@@ -19,7 +19,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/viwo50/antigravity-doc-preview.git"
+    "url": "https://github.com/viwo50/agy-office-preview.git"
   },
   "type": "commonjs",
   "dependencies": {

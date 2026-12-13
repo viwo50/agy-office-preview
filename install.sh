@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="${DOC_PREVIEW_REPO_URL:-https://github.com/viwo50/antigravity-doc-preview.git}"
+REPO_URL="${DOC_PREVIEW_REPO_URL:-https://github.com/viwo50/agy-office-preview.git}"
 TARGET_DIR="${HOME}/.gemini/config/plugins/doc-preview"
 TMP_CLONE=""
 
