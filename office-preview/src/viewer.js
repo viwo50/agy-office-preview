@@ -62,6 +62,8 @@ const state = {
   zoomMode: "fit", // "fit" | "manual"
   scale: 1.0,
   renderToken: 0,
+  lastFitWidth: 0,
+  activeRenderTask: null,
   observer: null,
   // Spreadsheet state
   sheetCache: new Map(), // sheetIndex -> sheetData
@@ -501,11 +503,17 @@ async function switchSheet(index) {
 async function renderAllPdfPages() {
   if (!state.pdfDoc) return;
   const token = ++state.renderToken;
+  if (state.activeRenderTask) {
+    try {
+      state.activeRenderTask.cancel();
+    } catch {}
+    state.activeRenderTask = null;
+  }
+
   clearStatus();
   el.gridWrap.classList.remove("active");
   el.gridWrap.innerHTML = "";
   el.pages.classList.add("active");
-  el.pages.innerHTML = "";
 
   if (state.observer) {
     state.observer.disconnect();
@@ -519,7 +527,9 @@ async function renderAllPdfPages() {
   if (token !== state.renderToken) return;
 
   const baseVp = firstPage.getViewport({ scale: 1 });
-  const availWidth = Math.max(240, el.viewport.clientWidth - 32);
+  const vpWidth = el.viewport.clientWidth;
+  state.lastFitWidth = vpWidth;
+  const availWidth = Math.max(240, vpWidth - 32);
   let effectiveScale = state.scale;
   if (state.zoomMode === "fit") {
     effectiveScale = availWidth / baseVp.width;
@@ -528,13 +538,20 @@ async function renderAllPdfPages() {
   updateToolbar();
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-  const wrappers = [];
-  for (let p = 1; p <= numPages; p++) {
-    const wrap = document.createElement("div");
-    wrap.className = "page-wrap";
-    wrap.dataset.page = String(p);
-    el.pages.appendChild(wrap);
-    wrappers.push(wrap);
+  const existingWraps = Array.from(el.pages.querySelectorAll(".page-wrap"));
+  let wrappers;
+  if (existingWraps.length === numPages) {
+    wrappers = existingWraps;
+  } else {
+    el.pages.innerHTML = "";
+    wrappers = [];
+    for (let p = 1; p <= numPages; p++) {
+      const wrap = document.createElement("div");
+      wrap.className = "page-wrap";
+      wrap.dataset.page = String(p);
+      el.pages.appendChild(wrap);
+      wrappers.push(wrap);
+    }
   }
 
   state.observer = new IntersectionObserver(
@@ -564,13 +581,22 @@ async function renderAllPdfPages() {
     canvas.style.width = `${Math.floor(vp.width)}px`;
     canvas.style.height = `${Math.floor(vp.height)}px`;
 
-    const wrap = wrappers[p - 1];
-    wrap.innerHTML = "";
-    wrap.appendChild(canvas);
-
     const ctx = canvas.getContext("2d", { alpha: false });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    const task = page.render({ canvasContext: ctx, viewport: vp });
+    state.activeRenderTask = task;
+    try {
+      await task.promise;
+    } catch (err) {
+      if (err?.name === "RenderingCancelledException" || token !== state.renderToken) return;
+      throw err;
+    } finally {
+      if (state.activeRenderTask === task) state.activeRenderTask = null;
+    }
+    if (token !== state.renderToken) return;
+
+    const wrap = wrappers[p - 1];
+    wrap.replaceChildren(canvas);
   }
 }
 
@@ -974,11 +1000,17 @@ document.addEventListener("click", (e) => {
 let resizeTimer = null;
 const ro = new ResizeObserver(() => {
   if (state.doc?.kind === "pdf" && state.zoomMode === "fit" && state.pdfDoc) {
+    const nextWidth = el.viewport.clientWidth;
+    if (Math.abs(nextWidth - state.lastFitWidth) < 24) return;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => renderAllPdfPages(), 160);
+    resizeTimer = setTimeout(() => {
+      if (state.doc?.kind === "pdf" && state.zoomMode === "fit" && state.pdfDoc) {
+        renderAllPdfPages();
+      }
+    }, 200);
   }
 });
-ro.observe(el.viewport);
+ro.observe(document.body);
 
 app.ontoolinput = ({ arguments: args }) => {
   const name = args?.filePath ? String(args.filePath).split(/[\\/]/).pop() : "";

@@ -316,6 +316,7 @@ const html = `<!DOCTYPE html>
     .viewport {
       flex: 1 1 auto;
       overflow: auto;
+      scrollbar-gutter: stable;
       position: relative;
       background: var(--color-background-secondary, #f3f4f6);
     }
